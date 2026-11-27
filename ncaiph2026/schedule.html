@@ -1,1 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NCAIPH 2026 · Scientific Schedule</title>
+<meta name="description" content="Scientific schedule – National Conclave on Artificial Intelligence for Public Health, AIIMS Mangalagiri, 14–16 December 2026">
+<meta name="theme-color" content="#1546d6">
+<style>
+  :root{
+    --blue:#1546d6; --blue-d:#0d2f99; --ink:#0f1a33; --muted:#5b6782;
+    --bg:#f3f6fc; --card:#fff; --line:#e3e8f3; --orange:#e2551d;
+    --td:#1546d6; --sc:#0f8a6a; --pd:#8a3ad6; --db:#c2410c; --ev:#334155; --brk:#94a3b8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.4;-webkit-font-smoothing:antialiased}
+  header{background:linear-gradient(135deg,var(--blue-d),var(--blue));color:#fff;padding:22px 18px 18px;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;border:2px dashed rgba(255,255,255,.18)}
+  .org{font-size:12px;letter-spacing:.04em;opacity:.85;margin:0 0 6px}
+  h1{font-size:22px;line-height:1.2;margin:0 0 4px;font-weight:800}
+  h1 span{color:#ffd3c0}
+  .sub{font-size:13px;opacity:.9;margin:0}
+  .tagline{font-style:italic;font-size:13px;color:#ffd3c0;margin:8px 0 0}
+  .wrap{max-width:760px;margin:0 auto}
+  nav.days{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(15,26,51,.05)}
+  nav.days .wrap{display:flex}
+  nav.days button{flex:1;border:0;background:none;padding:12px 4px 10px;font:inherit;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent}
+  nav.days button b{display:block;font-size:15px;color:var(--ink)}
+  nav.days button small{font-size:11.5px}
+  nav.days button[aria-selected="true"]{border-bottom-color:var(--orange)}
+  nav.days button[aria-selected="true"] b{color:var(--blue)}
+  main{padding:14px 14px 40px}
+  #now{display:none;background:#fff4ee;border:1px solid #ffd3c0;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:13.5px}
+  #now b{color:var(--orange)}
+  .filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+  .filters button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;color:var(--muted);cursor:pointer}
+  .filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .day-title{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:6px 2px 10px}
+  .item{display:flex;gap:12px;margin-bottom:10px}
+  .time{width:62px;flex:none;text-align:right;padding-top:12px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .time b{display:block;color:var(--ink);font-size:14px}
+  .card{flex:1;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c,var(--ev));border-radius:12px;padding:11px 13px;min-width:0}
+  .card.live{box-shadow:0 0 0 2px var(--orange);}
+  .card.brk{background:transparent;border-style:dashed;border-left-width:1px;color:var(--muted);padding:8px 13px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px}
+  .tag{font-size:11px;font-weight:700;letter-spacing:.03em;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c)}
+  .venue{font-size:11.5px;color:var(--muted)}
+  .venue::before{content:"📍 "}
+  .livebadge{font-size:11px;font-weight:700;color:#fff;background:var(--orange);padding:2px 8px;border-radius:999px}
+  .card h3{font-size:15.5px;margin:0;line-height:1.3}
+  .card p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+  details{margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
+  summary{cursor:pointer;font-size:12.5px;color:var(--blue);font-weight:600;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"▸ ";}
+  details[open] summary::before{content:"▾ ";}
+  ul.people{margin:6px 0 0;padding:0;list-style:none;font-size:13.5px}
+  ul.people li{padding:4px 0;border-bottom:1px dotted var(--line)}
+  ul.people li:last-child{border:0}
+  ul.people span{color:var(--muted);font-size:12.5px}
+  .chair{font-size:11px;font-weight:700;color:var(--orange);margin-left:4px}
+  .parallel{background:#eef3ff;border:1px solid #d6e1ff;border-radius:12px;padding:12px 13px;margin:16px 0 4px;font-size:13.5px}
+  .parallel h4{margin:0 0 6px;font-size:13.5px;color:var(--blue-d)}
+  .parallel ul{margin:0;padding-left:18px}
+  .parallel li{margin:3px 0}
+  .legend{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--muted);margin:22px 2px 0}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+  footer{text-align:center;font-size:12px;color:var(--muted);padding:0 16px 30px}
+  footer a{color:var(--blue)}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="org">Department of Community &amp; Family Medicine<br>AIIMS Mangalagiri</p>
+    <h1>National Conclave on<br><span>AI for Public Health</span></h1>
+    <p class="sub">NCAIPH 2026 · 14–16 December 2026 · Scientific Sessions</p>
+    <p class="tagline">“Pitching Solutions, Empowering Communities”</p>
+  </div>
+</header>
+
+<nav class="days" role="tablist">
+  <div class="wrap">
+    <button role="tab" data-day="0"><b>Day 1</b><small>Mon, 14 Dec</small></button>
+    <button role="tab" data-day="1"><b>Day 2</b><small>Tue, 15 Dec</small></button>
+    <button role="tab" data-day="2"><b>Day 3</b><small>Wed, 16 Dec</small></button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div id="now"></div>
+  <div class="filters" id="filters">
+    <button data-f="all" class="on">All</button>
+    <button data-f="TD">Technical dialogues</button>
+    <button data-f="PD">Panels &amp; debate</button>
+    <button data-f="SC">Showcases</button>
+  </div>
+  <div id="list"></div>
+  <div class="legend">
+    <span><i style="background:var(--td)"></i>TD – Technical dialogue</span>
+    <span><i style="background:var(--sc)"></i>SC – Showcase</span>
+    <span><i style="background:var(--pd)"></i>PD – Panel discussion</span>
+    <span><i style="background:var(--db)"></i>Debate</span>
+  </div>
+</main>
+
+<footer>
+  Registration opens daily at 08.30 · Times are IST<br>
+  <a href="https://ncaiph.in" target="_blank" rel="noopener">ncaiph.in</a>
+</footer>
+
+<script>
+
+const DAYS = [
+ { date:"2026-12-14", label:"Monday, 14 December 2026", items:[
+   {s:"08:30",e:"09:00",k:"EV",t:"Registration"},
+   {s:"09:00",e:"13:00",k:"EV",t:"Pre-conference Workshop",v:"Demo Room, CFM"},
+   {s:"13:00",e:"14:00",k:"BRK",t:"Lunch"},
+   {s:"14:00",e:"17:00",k:"EV",t:"Pre-conference Workshop",v:"Demo Room, CFM"},
+ ]},
+ { date:"2026-12-15", label:"Tuesday, 15 December 2026", items:[
+   {s:"08:30",e:"09:00",k:"EV",t:"Registration"},
+   {s:"09:00",e:"09:30",k:"TD",code:"TD-01",t:"AI for Last-Mile Equity",v:"Main Hall",
+     ppl:[{name:"Dr. Sridhar Ryavanki",org:"United Nations Children's Fund (UNICEF)"}]},
+   {s:"09:30",e:"10:00",k:"SC",code:"SC-01",t:"Big Data Analytics – ADARV",v:"Main Hall",
+     ppl:[{name:"Dr. Sharan Murali",org:"ICMR – National Institute of Epidemiology, Chennai"}]},
+   {s:"10:00",e:"11:00",k:"EV",t:"Inaugural Ceremony",v:"Main Hall",d:"Glimpse of the process · What to expect? · Opening the event"},
+   {s:"11:00",e:"11:30",k:"BRK",t:"Networking Break & High Tea"},
+   {s:"11:30",e:"12:30",k:"PD",code:"PD-01",t:"Epidemiological Intelligence – Promise or Pretense?",v:"Main Hall",
+     ppl:[{name:"Dr. Revadi",org:"Jawaharlal Institute of Postgraduate Medical Education & Research, Puducherry"},{name:"Dr. Manickam",org:"ICMR – National Institute of Epidemiology, Chennai"},{name:"Dr. Balu",org:"SUIMS"},{name:"Dr. Saurav Basu"},{name:"Dr. Sathiyanarayanan",org:"All India Institute of Medical Sciences, Mangalagiri",chair:1}]},
+   {s:"12:30",e:"13:00",k:"SC",code:"SC-02",t:"Precision Public Health",v:"Main Hall",
+     ppl:[{name:"Dr. Shilpa Desai",org:"EROS"}]},
+   {s:"13:00",e:"14:00",k:"BRK",t:"Lunch"},
+   {s:"14:15",e:"15:15",k:"PD",code:"PD-02",t:"Operationalising AI in the Field – Health Systems & Implementation Research (HSIR)",v:"Main Hall",
+     ppl:[{name:"Prof. Pankaj",org:"ICMR – National Institute for Implementation Research on Non-Communicable Diseases, Jodhpur"},{name:"Dr. Abhay",org:"Yenepoya Medical College, Mangaluru"},{name:"Dr. Anjali Modi",org:"All India Institute of Medical Sciences, Rajkot"},{name:"Dr. Kalaiselvan G",org:"All India Institute of Medical Sciences, Mangalagiri",chair:1}]},
+   {s:"15:15",e:"16:00",k:"TD",code:"TD-02",t:"Future of National Health Programs",v:"Main Hall",
+     ppl:[{name:"Dr. Prasanna T",org:"All India Institute of Medical Sciences, Jodhpur"},{name:"Dr. Nikhilesh Ladha",org:"All India Institute of Medical Sciences, Rajkot"}]},
+   {s:"16:00",e:"16:30",k:"TD",code:"TD-03",t:"Beyond Video Calls – AI in Telemedicine",v:"Main Hall",
+     ppl:[{name:"Dr. Sreya Chattopadhyay",org:"Bizinnovision"}]},
+   {s:"16:30",e:"17:00",k:"SC",code:"SC-03",t:"Oculomics",v:"Main Hall",
+     ppl:[{name:"Dr. Koustav & Dr. Karthika",org:"Remidio Innovative Solutions"}]},
+ ]},
+ { date:"2026-12-16", label:"Wednesday, 16 December 2026", items:[
+   {s:"08:30",e:"09:00",k:"EV",t:"Registration"},
+   {s:"09:00",e:"09:30",k:"TD",code:"TD-04",t:"Preserving Privacy of Patients in AI Models",v:"Main Hall",
+     ppl:[{name:"Ms. Pavithra G",org:"TANUH – AI Centre of Excellence for Healthcare, IISc Bengaluru"}]},
+   {s:"09:30",e:"10:00",k:"TD",code:"TD-05",t:"GeoAI for Heat-Health Risks",v:"Main Hall",
+     ppl:[{name:"Dr. Suseendar S",org:"All India Institute of Medical Sciences, Bibinagar, Telangana"},{name:"Dr. Pritish",org:"All India Institute of Medical Sciences, Mangalagiri"}]},
+   {s:"10:00",e:"11:15",k:"DB",code:"Debate",t:"Medical and Public Health Education in the AI Era",v:"Main Hall",
+     ppl:[{name:"Dr. Rashmi K",org:"All India Institute of Medical Sciences, Bibinagar, Telangana"},{name:"Dr. Pankaj",org:"ICMR – National Institute for Implementation Research on Non-Communicable Diseases, Jodhpur"},{name:"Dr. Logamoorthy Ramamoorthy",org:"Sri Manakula Vinayagar Medical College and Hospital, Puducherry"},{name:"Dr. Nancy",org:"St. John's Medical College, Bengaluru"},{name:"Dr. Rajeev",org:"All India Institute of Medical Sciences, Mangalagiri",chair:1}]},
+   {s:"11:15",e:"11:30",k:"BRK",t:"Break"},
+   {s:"11:30",e:"12:00",k:"SC",code:"SC-04",t:"Making Family Adoption Programme (FAP) and Health & Demographic Surveillance System (HDSS) AI-Ready",v:"Main Hall",
+     ppl:[{name:"Dr. Abhay Nirgude",org:"Yenepoya Medical College, Mangaluru"}]},
+   {s:"12:00",e:"13:00",k:"PD",code:"PD-03",t:"Equitable Algorithms, Gender-Responsive AI",v:"Main Hall",
+     ppl:[{name:"Dr. Shalli Bavoria",org:"All India Institute of Medical Sciences, Vijaypur, Jammu"},{name:"Dr. Mandula",org:"All India Institute of Medical Sciences, Mangalagiri"},{name:"Dr. Sonal Dayama",org:"Arundati Institute of Medical Sciences, Hyderabad"},{name:"Dr. Arti Gupta",org:"All India Institute of Medical Sciences, Mangalagiri",chair:1}]},
+   {s:"13:00",e:"14:00",k:"BRK",t:"Lunch"},
+   {s:"14:00",e:"14:30",k:"SC",code:"SC-05",t:"Building a Digital Health & AI Centre",v:"Main Hall",
+     ppl:[{name:"Dr. Sajjan M & Dr. Anu M",org:"BGS Medical College and Hospital"}]},
+   {s:"14:30",e:"15:30",k:"PD",code:"PD-04",t:"Public Health Start-ups and Technopreneurships in the AI Epoch",v:"Main Hall",
+     ppl:[{name:"CII Team",org:"Confederation of Indian Industry (CII)"},{name:"Dr. Dhrubajyoti Debnath",org:"All India Institute of Medical Sciences, Mangalagiri",chair:1}]},
+   {s:"15:30",e:"17:00",k:"EV",t:"Finals for Academic Events & Valedictory Session",v:"Main Hall",d:"Finals · Valedictory · Way forward · Closing remarks"},
+ ]},
+];
+
+const COLORS={TD:"var(--td)",SC:"var(--sc)",PD:"var(--pd)",DB:"var(--db)",EV:"var(--ev)",BRK:"var(--brk)"};
+const LABEL={TD:"Technical dialogue",SC:"Showcase",PD:"Panel discussion",DB:"Debate",EV:"",BRK:""};
+const fmt=t=>t.replace(":",".");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+let day=0, filter="all";
+
+// Current IST time
+function istNow(){
+  const d=new Date(Date.now()+ (330+new Date().getTimezoneOffset())*60000);
+  const p=n=>String(n).padStart(2,"0");
+  return {date:`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`, hm:`${p(d.getHours())}:${p(d.getMinutes())}`};
+}
+
+function render(){
+  const D=DAYS[day], now=istNow(), today=now.date===D.date;
+  document.querySelectorAll("nav.days button").forEach(b=>b.setAttribute("aria-selected",b.dataset.day==day));
+  let html=`<div class="day-title">${D.label}</div>`;
+  D.items.forEach(it=>{
+    const pass = filter==="all" || it.k===filter || (filter==="PD"&&it.k==="DB");
+    if(!pass && it.k!=="BRK") return;
+    if(!pass) return;
+    const live = today && now.hm>=it.s && now.hm<it.e;
+    if(it.k==="BRK"){
+      html+=`<div class="item"><div class="time"><b>${fmt(it.s)}</b>${fmt(it.e)}</div><div class="card brk${live?" live":""}">☕ ${esc(it.t)}</div></div>`;
+      return;
+    }
+    let people="";
+    if(it.ppl){
+      const lis=it.ppl.map(p=>`<li>${esc(p.name)}${p.chair?'<span class="chair">CHAIR</span>':""}${p.org?`<br><span>${esc(p.org)}</span>`:""}</li>`).join("");
+      people=`<details><summary>${it.k==="PD"||it.k==="DB"?"Panelists":"Speaker"}</summary><ul class="people">${lis}</ul></details>`;
+    }
+    html+=`<div class="item"><div class="time"><b>${fmt(it.s)}</b>${fmt(it.e)}</div>
+      <div class="card${live?" live":""}" style="--c:${COLORS[it.k]}">
+        <div class="meta">${it.code?`<span class="tag">${esc(it.code)}${LABEL[it.k]&&it.k!=="DB"?" · "+LABEL[it.k]:""}</span>`:""}${it.v?`<span class="venue">${esc(it.v)}</span>`:""}${live?'<span class="livebadge">● NOW</span>':""}</div>
+        <h3>${esc(it.t)}</h3>${it.d?`<p>${esc(it.d)}</p>`:""}${people}
+      </div></div>`;
+  });
+  document.getElementById("list").innerHTML=html;
+
+  // now / next banner
+  const box=document.getElementById("now");
+  const T=DAYS.find(x=>x.date===now.date);
+  if(T){
+    const cur=T.items.find(i=>now.hm>=i.s&&now.hm<i.e&&i.k!=="BRK");
+    const nxt=T.items.find(i=>i.s>now.hm&&i.k!=="BRK");
+    let msg="";
+    if(cur) msg+=`<b>Now:</b> ${cur.code?esc(cur.code)+" – ":""}${esc(cur.t)} (till ${fmt(cur.e)})`;
+    if(nxt) msg+=`${msg?"<br>":""}<b>Next:</b> ${fmt(nxt.s)} · ${nxt.code?esc(nxt.code)+" – ":""}${esc(nxt.t)}`;
+    box.innerHTML=msg; box.style.display=msg?"block":"none";
+  } else box.style.display="none";
+}
+
+document.querySelectorAll("nav.days button").forEach(b=>b.onclick=()=>{day=+b.dataset.day;render();window.scrollTo({top:0,behavior:"smooth"});});
+document.querySelectorAll("#filters button").forEach(b=>b.onclick=()=>{
+  filter=b.dataset.f; document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("on",x===b)); render();
+});
+
+// open on today's tab during the conclave, else Day 2 before, Day 3 after
+(function(){const n=istNow().date;const i=DAYS.findIndex(d=>d.date===n);day=i>=0?i:(n>DAYS[2].date?2:1);})();
+render();
+setInterval(render,60000);
+</script>
+</body>
+</html>
 
